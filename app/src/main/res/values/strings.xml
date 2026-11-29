@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VoltCalc</string>
+
+    <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <!-- Main Activity -->
+    <string name="bill_estimator">Bill Estimator</string>
+    <string name="estimated_bill">Estimated Bill</string>
+    <string name="saved_to_records">Saved to records</string>
+
+    <!-- Bill Estimate Results -->
+    <string name="bill_estimate">%1$s BILL ESTIMATE</string>
+    <string name="after_rebate">After %1$s rebate</string>
+    <string name="unit_consumed">Unit Consumed: %1$d kWh</string>
+    <string name="result_total_charges">Total Charges: %1$s</string>
+    <string name="rebate_amount">Rebate (%1$s): -%2$s</string>
+    <string name="final_cost">Final Cost: %1$s</string>
+
+    <string name="notice_text">Select your billing month and kWh usage (1 – 1000) to calculate.</string>
+    <string name="label_billing_month">Billing Month</string>
+    <string name="label_units">Electricity Unit (kWh)</string>
+    <string name="hint_units">e.g. 200</string>
+    <string name="label_rebate_default">Rebate Rate: 0%</string>
+    <string name="btn_calculate">Calculate Now</string>
+    <string name="label_breakdown">Bill Breakdown</string>
+    <string name="btn_save">Save To Records</string>
+    <string name="btn_recalculate">Recalculate</string>
+
+    <!-- Detail Activity -->
+    <string name="billing_record">Billing Record</string>
+    <string name="rebate_rate">Rebate Rate: %1$s</string>
+    <string name="delete_record">Delete record</string>
+    <string name="delete_bill_confirmation">Delete the %1$s bill? This cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="bill_record">%1$s BILL RECORD</string>
+    <string name="bill_subtitle">After %1$s rebate  •  %2$d kWh</string>
+    <string name="total_charges">Total charges: %1$s</string>
+    <string name="enter_units">Please enter the electricity units used</string>
+    <string name="invalid_number">Invalid number</string>
+    <string name="units_range_error">Units must be between 1 and 1000 kWh</string>
+    <string name="record_updated">Record updated</string>
+    <string name="update_record">Update Record</string>
+    <string name="hint_units_range">1 – 1000</string>
+    <string name="label_rebate_rate">Rebate Rate</string>
+</resources>

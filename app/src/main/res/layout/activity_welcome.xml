@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="32dp" android:background="@color/light">
+    <FrameLayout android:layout_width="110dp" android:layout_height="110dp" android:background="@drawable/bg_circle_white">
+        <ImageView android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="center"
+            android:src="@drawable/ic_bolt" android:contentDescription="VoltCalc logo"/>
+    </FrameLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:text="VoltCalc" android:textSize="40sp" android:textStyle="bold" android:textColor="@color/primary_dark"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center"
+        android:text="Take control of your monthly electricity consumption in just a few taps" android:textColor="@color/gray"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnStart"
+        android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="80dp"
+        android:text="GET STARTED"/>
+</LinearLayout>
