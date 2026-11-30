@@ -17,6 +17,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class HistoryActivity extends BaseActivity {
@@ -67,8 +70,27 @@ public class HistoryActivity extends BaseActivity {
         super.onResume();
 
         if (adapter != null && db != null) {
+
+            List<Bill> bills = db.getAll();
+
+            final List<String> months = Arrays.asList(
+                    "January", "February", "March", "April",
+                    "May", "June", "July", "August",
+                    "September", "October", "November", "December"
+            );
+
+            Collections.sort(bills, new Comparator<Bill>() {
+                @Override
+                public int compare(Bill first, Bill second) {
+                    return Integer.compare(
+                            months.indexOf(first.month),
+                            months.indexOf(second.month)
+                    );
+                }
+            });
+
             adapter.clear();
-            adapter.addAll(db.getAll());
+            adapter.addAll(bills);
             adapter.notifyDataSetChanged();
 
             if (adapter.isEmpty()) {
