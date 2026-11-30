@@ -93,8 +93,7 @@
                     android:lineSpacingExtra="6dp"
                     android:textSize="14sp"
                     android:textColor="@android:color/black"
-                    android:text="1. Select the month and enter your electricity usage (kWh) on the Home tab.\n\n2. Your rebate rate (0%–5%) calculates automatically based on your usage.\n\n3. Tap Calculate to view the bill breakdown, then tap Save Record to store it.\n\n4. Open the History tab to see all saved bills by month and final cost.\n\n5. Tap any saved bill to view full details, update or delete it." />
-
+                    android:text="1. Select your billing month using the previous and next buttons on the Home tab.&#10;&#10;2. Enter your electricity usage between 100 and 1000 kWh, or select a quick usage button.&#10;&#10;3. The rebate rate (0%–5%) is calculated automatically based on your electricity usage.&#10;&#10;4. Tap Calculate to view your bill breakdown, including total charges, rebate rate and final cost below the input form.&#10;&#10;5. Tap Save To Records to save your calculated bill. You can also tap Recalculate to make a new calculation.&#10;&#10;6. Open the History tab to view your saved bills. Select a record to view its details, update the electricity usage or delete the record." />
 
             </LinearLayout>
 
