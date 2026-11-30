@@ -1,4 +1,3 @@
-
 package com.example.voltcalc;
 
 import java.text.DecimalFormat;
@@ -27,21 +26,7 @@ public class Calc {
     }
 
     public static double rebateRate(int units) {
-        if (units >= 1 && units <= 200) {
-            return 0.05;
-        } else if (units >= 201 && units <= 300) {
-            return 0.04;
-        } else if (units >= 301 && units <= 450) {
-            return 0.03;
-        } else if (units >= 451 && units <= 600) {
-            return 0.02;
-        } else if (units >= 601 && units <= 800) {
-            return 0.01;
-        } else if (units >= 801 && units <= 1000) {
-            return 0.00;
-        }
-
-        return 0.00;
+        return (units / 1000.0) * 0.05;
     }
 
     public static double finalCost(double total, double rebate) {
