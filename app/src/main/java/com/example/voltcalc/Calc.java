@@ -34,7 +34,7 @@ public class Calc {
     }
 
     public static String rm(double amount) {
-        DecimalFormat df = new DecimalFormat("0.00#");
+        DecimalFormat df = new DecimalFormat("0.00");
         return "RM " + df.format(amount);
     }
 
