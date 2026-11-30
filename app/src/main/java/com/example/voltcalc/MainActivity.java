@@ -1,201 +1,324 @@
 package com.example.voltcalc;
 
-import android.content.DialogInterface;
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import android.widget.PopupMenu;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
+public class MainActivity extends BaseActivity {
 
-import java.util.ArrayList;
-import java.util.List;
+    EditText etUnits;
 
-public class HistoryActivity extends BaseActivity {
+    TextView tvSelectedMonth;
+    TextView tvUnitsError;
+    TextView tvRebateValue;
 
-    DBHelper db;
-    ListView lvBills;
-    TextView tvEmpty;
-    BillAdapter adapter;
+    TextView tvResMonth;
+    TextView tvResFinal;
+    TextView tvResSub;
+    TextView tvResUnits;
+    TextView tvResTotal;
+    TextView tvResRebate;
+    TextView tvResFinal2;
+
+    View formBox;
+    View resultBox;
+
+    Button btnPrevMonth;
+    Button btnNextMonth;
+    Button btnCalc;
+    Button btnSave;
+    Button btnRecalc;
+
+    String[] months = {
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+    };
+
+    int selectedMonth = 0;
+
+    double totalCharges;
+    double rebateRate;
+    double rebateAmount;
+    double finalCost;
+    int units;
+
+    Bill currentBill;
+
+    DBHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_history);
+        setContentView(R.layout.activity_main);
 
-        setTitle("Billing History");
+        setupNav(R.id.nav_home);
 
-        setupNav(R.id.nav_history);
+        dbHelper = new DBHelper(this);
 
-        db = new DBHelper(this);
+        etUnits = findViewById(R.id.etUnits);
 
-        lvBills = findViewById(R.id.lvBills);
-        tvEmpty = findViewById(R.id.tvEmpty);
+        tvSelectedMonth = findViewById(R.id.tvSelectedMonth);
+        tvUnitsError = findViewById(R.id.tvUnitsError);
+        tvRebateValue = findViewById(R.id.tvRebateValue);
 
-        adapter = new BillAdapter(new ArrayList<Bill>());
-        lvBills.setAdapter(adapter);
+        tvResMonth = findViewById(R.id.tvResMonth);
+        tvResFinal = findViewById(R.id.tvResFinal);
+        tvResSub = findViewById(R.id.tvResSub);
+        tvResUnits = findViewById(R.id.tvResUnits);
+        tvResTotal = findViewById(R.id.tvResTotal);
+        tvResRebate = findViewById(R.id.tvResRebate);
+        tvResFinal2 = findViewById(R.id.tvResFinal2);
 
-        lvBills.setOnItemClickListener(
-                new AdapterView.OnItemClickListener() {
-                    @Override
-                    public void onItemClick(
-                            AdapterView<?> parent,
-                            View view,
-                            int position,
-                            long id) {
+        formBox = findViewById(R.id.formBox);
+        resultBox = findViewById(R.id.resultBox);
 
-                        Bill selectedBill = adapter.getItem(position);
+        btnPrevMonth = findViewById(R.id.btnPrevMonth);
+        btnNextMonth = findViewById(R.id.btnNextMonth);
+        btnCalc = findViewById(R.id.btnCalc);
+        btnSave = findViewById(R.id.btnSave);
+        btnRecalc = findViewById(R.id.btnRecalc);
 
-                        if (selectedBill != null) {
-                            open(selectedBill);
-                        }
-                    }
-                }
-        );
+        tvSelectedMonth.setText(months[selectedMonth]);
+
+        setupUnitButtons();
+        setupMonthNavigation();
+        setupRebateCalculation();
+
+        btnCalc.setOnClickListener(v -> calculateBill());
+
+        btnSave.setOnClickListener(v -> saveBill());
+
+        btnRecalc.setOnClickListener(v -> recalculate());
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
+    private void setupUnitButtons() {
 
-        if (adapter != null && db != null) {
-            adapter.clear();
-            adapter.addAll(db.getAll());
-            adapter.notifyDataSetChanged();
+        int[] unitIds = {
+                R.id.unit100,
+                R.id.unit200,
+                R.id.unit300,
+                R.id.unit400,
+                R.id.unit500,
+                R.id.unit600,
+                R.id.unit700,
+                R.id.unit800,
+                R.id.unit900,
+                R.id.unit1000
+        };
 
-            if (adapter.isEmpty()) {
-                tvEmpty.setVisibility(View.VISIBLE);
-            } else {
-                tvEmpty.setVisibility(View.GONE);
-            }
+        for (int id : unitIds) {
+
+            Button button = findViewById(id);
+
+            button.setOnClickListener(v -> {
+                etUnits.setText(button.getText().toString());
+                etUnits.setSelection(etUnits.getText().length());
+            });
         }
     }
 
-    private void open(Bill bill) {
+    private void setupMonthNavigation() {
 
-        Intent intent = new Intent(
-                HistoryActivity.this,
-                DetailActivity.class
-        );
+        btnPrevMonth.setOnClickListener(v -> {
 
-        intent.putExtra("id", bill.id);
-        startActivity(intent);
+            selectedMonth--;
+
+            if (selectedMonth < 0) {
+                selectedMonth = 11;
+            }
+
+            tvSelectedMonth.setText(months[selectedMonth]);
+        });
+
+        btnNextMonth.setOnClickListener(v -> {
+
+            selectedMonth++;
+
+            if (selectedMonth > 11) {
+                selectedMonth = 0;
+            }
+
+            tvSelectedMonth.setText(months[selectedMonth]);
+        });
     }
 
-    private void confirmDelete(final Bill bill) {
+    private void setupRebateCalculation() {
 
-        AlertDialog.Builder builder =
-                new AlertDialog.Builder(HistoryActivity.this);
+        etUnits.addTextChangedListener(new TextWatcher() {
 
-        builder.setTitle("Delete record");
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
+            }
 
-        builder.setMessage(
-                "Delete the " + bill.month
-                        + " bill? This cannot be undone."
-        );
+            @Override
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
 
-        builder.setPositiveButton(
-                "Delete",
-                new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        db.delete(bill.id);
-                        onResume();
-                    }
+                if (s.length() == 0) {
+                    tvRebateValue.setText(
+                            "Enter kWh to calculate rebate"
+                    );
+
+                    tvUnitsError.setVisibility(View.GONE);
+                    return;
                 }
+
+                int enteredUnits = Integer.parseInt(s.toString());
+
+                if (enteredUnits < 100 || enteredUnits > 1000) {
+
+                    tvUnitsError.setText(
+                            "Please enter between 100 and 1000 kWh"
+                    );
+
+                    tvUnitsError.setVisibility(View.VISIBLE);
+
+                    tvRebateValue.setText(
+                            "Invalid electricity consumption"
+                    );
+
+                } else {
+
+                    tvUnitsError.setVisibility(View.GONE);
+
+                    double rebate = Calc.rebateRate(enteredUnits);
+
+                    tvRebateValue.setText(
+                            "Automatic Rebate: " + Calc.pct(rebate)
+                    );
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private void calculateBill() {
+
+        String input = etUnits.getText().toString().trim();
+
+        if (input.isEmpty()) {
+
+            tvUnitsError.setText(
+                    "Please enter electricity consumption"
+            );
+
+            tvUnitsError.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        units = Integer.parseInt(input);
+
+        if (units < 100 || units > 1000) {
+
+            tvUnitsError.setText(
+                    "Please enter between 100 and 1000 kWh"
+            );
+
+            tvUnitsError.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        tvUnitsError.setVisibility(View.GONE);
+
+        totalCharges = Calc.total(units);
+
+        rebateRate = Calc.rebateRate(units);
+
+        rebateAmount = totalCharges * rebateRate;
+
+        finalCost = Calc.finalCost(totalCharges, rebateRate);
+
+        tvResMonth.setText(months[selectedMonth]);
+
+        tvResFinal.setText(Calc.rm(finalCost));
+
+        tvResSub.setText("Final electricity cost after rebate");
+
+        tvResUnits.setText(
+                "Electricity Consumption: " + units + " kWh"
         );
 
-        builder.setNegativeButton("Cancel", null);
+        tvResTotal.setText(
+                "Total Charges: " + Calc.rm(totalCharges)
+        );
 
-        builder.show();
+        tvResRebate.setText(
+                "Rebate (" + Calc.pct(rebateRate) + "): "
+                        + Calc.rm(rebateAmount)
+        );
+
+        tvResFinal2.setText(
+                "Final Cost: " + Calc.rm(finalCost)
+        );
+
+        currentBill = new Bill();
+
+        currentBill.month = months[selectedMonth];
+        currentBill.units = units;
+        currentBill.total = totalCharges;
+        currentBill.rebate = rebateRate;
+        currentBill.finalCost = finalCost;
+
+        resultBox.setVisibility(View.VISIBLE);
+    }
+
+    private void saveBill() {
+
+        if (currentBill == null) {
+
+            Toast.makeText(
+                    this,
+                    "Please calculate the bill first",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        dbHelper.insert(currentBill);
+
+        Toast.makeText(
+                this,
+                "Bill saved successfully",
+                Toast.LENGTH_SHORT
+        ).show();
+
+        currentBill = null;
+
+        etUnits.setText("");
+
+        resultBox.setVisibility(View.GONE);
+
+        formBox.setVisibility(View.VISIBLE);
+    }
+
+    private void recalculate() {
+
+        currentBill = null;
+
+        resultBox.setVisibility(View.GONE);
+
+        formBox.setVisibility(View.VISIBLE);
+
+        etUnits.requestFocus();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
 
-        if (db != null) {
-            db.close();
-        }
-    }
-
-    class BillAdapter extends ArrayAdapter<Bill> {
-
-        BillAdapter(List<Bill> list) {
-            super(HistoryActivity.this, 0, list);
-        }
-
-        @NonNull
-        @Override
-        public View getView(
-                int position,
-                View convertView,
-                @NonNull ViewGroup parent) {
-
-            if (convertView == null) {
-                convertView = LayoutInflater.from(getContext())
-                        .inflate(R.layout.item_bill, parent, false);
-            }
-
-            final Bill bill = getItem(position);
-
-            TextView tvMonth =
-                    convertView.findViewById(R.id.tvMonth);
-
-            TextView tvFinal =
-                    convertView.findViewById(R.id.tvFinal);
-
-            final View menuBtn =
-                    convertView.findViewById(R.id.btnMenu);
-
-            if (bill != null) {
-
-                tvMonth.setText(bill.month);
-
-                tvFinal.setText(Calc.rm(bill.finalCost));
-
-                menuBtn.setOnClickListener(v -> {
-
-                    PopupMenu popupMenu =
-                            new PopupMenu(HistoryActivity.this, menuBtn);
-
-                    popupMenu.getMenu().add(
-                            0, 1, 0, "View / Update Record"
-                    );
-
-                    popupMenu.getMenu().add(
-                            0, 2, 1, "Delete Record"
-                    );
-
-                    popupMenu.setOnMenuItemClickListener(
-                            new PopupMenu.OnMenuItemClickListener() {
-                                @Override
-                                public boolean onMenuItemClick(MenuItem item) {
-
-                                    if (item.getItemId() == 2) {
-                                        confirmDelete(bill);
-                                    } else {
-                                        open(bill);
-                                    }
-
-                                    return true;
-                                }
-                            }
-                    );
-
-                    popupMenu.show();
-                });
-            }
-
-            return convertView;
+        if (dbHelper != null) {
+            dbHelper.close();
         }
     }
 }
