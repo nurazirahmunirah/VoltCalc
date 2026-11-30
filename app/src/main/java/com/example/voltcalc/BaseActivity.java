@@ -1,53 +1,50 @@
 package com.example.voltcalc;
 
 import android.content.Intent;
-import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
-    // 1. Declare navigation View objects at class level
-    TextView navHome, navHistory, navAbout;
+    TextView navHome;
+    TextView navHistory;
+    TextView navAbout;
 
-    protected void setupNav(final int selected) {
-        // 2. Assign View objects using findViewById
+    protected void setupNav(int selected) {
+
         navHome = findViewById(R.id.nav_home);
         navHistory = findViewById(R.id.nav_history);
         navAbout = findViewById(R.id.nav_about);
 
-        // 3. Attach standard OnClickListeners
-        navHome.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openPage(MainActivity.class, selected, R.id.nav_home);
+        if (navHome == null || navHistory == null || navAbout == null) {
+            return;
+        }
+
+        navHome.setOnClickListener(v -> {
+            if (selected != R.id.nav_home) {
+                openPage(MainActivity.class);
             }
         });
 
-        navHistory.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openPage(HistoryActivity.class, selected, R.id.nav_history);
+        navHistory.setOnClickListener(v -> {
+            if (selected != R.id.nav_history) {
+                openPage(HistoryActivity.class);
             }
         });
 
-        navAbout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openPage(AboutActivity.class, selected, R.id.nav_about);
+        navAbout.setOnClickListener(v -> {
+            if (selected != R.id.nav_about) {
+                openPage(AboutActivity.class);
             }
         });
     }
 
-    private void openPage(Class<?> target, int selected, int clicked) {
-        if (selected == clicked) {
-            return;
-        }
+    private void openPage(Class<?> target) {
 
-        Intent intent = new Intent(BaseActivity.this, target);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        Intent intent = new Intent(this, target);
         startActivity(intent);
         finish();
+        overridePendingTransition(0, 0);
     }
 }
