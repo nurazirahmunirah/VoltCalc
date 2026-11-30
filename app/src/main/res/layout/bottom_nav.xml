@@ -51,4 +51,5 @@
         android:paddingBottom="8dp"
         android:text="About"
         android:textSize="12sp" />
+
 </LinearLayout>
