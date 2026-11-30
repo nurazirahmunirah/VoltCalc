@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -15,13 +21,32 @@
             android:background="@drawable/bg_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BILLING PERIOD"
+                android:textColor="@color/text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvMonth"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:textColor="@color/text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="ESTIMATED PAYABLE"
+                android:textColor="@color/text"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -29,29 +54,42 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/green"
-                android:textSize="32sp"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvSub"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="GROSS TARIFF CHARGES"
+                android:textColor="@color/text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvTotal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" />
+                android:layout_marginTop="2dp"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="10dp">
 
             <TextView
                 android:layout_width="match_parent"
@@ -59,20 +97,24 @@
                 android:gravity="center"
                 android:text="@string/update_record"
                 android:textColor="@color/text"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 style="@style/Label"
-                android:text="@string/label_units" />
+                android:layout_marginTop="6dp"
+                android:text="@string/label_units"
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/etUnits"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="42dp"
                 android:hint="@string/hint_units_range"
                 android:inputType="number"
-                android:maxLength="4" />
+                android:maxLength="4"
+                android:paddingVertical="4dp"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvUnitsError"
@@ -85,7 +127,9 @@
             <TextView
                 android:id="@+id/tvRebateLabel"
                 style="@style/Label"
-                android:text="@string/label_rebate_rate" />
+                android:layout_marginTop="6dp"
+                android:text="@string/label_rebate_rate"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvRebateValue"
@@ -93,9 +137,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:background="@drawable/bg_notice"
-                android:padding="12dp"
+                android:padding="8dp"
                 android:textColor="@color/green"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -103,17 +147,18 @@
         <Button
             android:id="@+id/btnUpdate"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="24dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
             android:text="@string/update_record" />
 
         <Button
             android:id="@+id/btnDelete"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="6dp"
             android:text="@string/delete_record"
-            android:textColor="@color/red" />
+            android:textColor="@android:color/white"
+            app:backgroundTint="@color/red" />
 
     </LinearLayout>
 
